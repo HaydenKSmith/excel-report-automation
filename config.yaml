@@ -1,0 +1,58 @@
+# Column-name mappings and validation limits for weekly site timesheets.
+# Header matching is case-insensitive. Spaces, underscores, and hyphens are
+# treated as the same separator, so "JOB_CODE", "Job Code", and "job-code"
+# all match the alias "job code".
+
+canonical_columns:
+  - site
+  - work_date
+  - week
+  - job_code
+  - worker
+  - hours
+  - notes
+
+# Each canonical field lists the header spellings seen in site workbooks.
+column_aliases:
+  site:
+    - site
+    - location
+    - depot
+    - yard
+  work_date:
+    - date
+    - work date
+    - timesheet date
+    - day
+  job_code:
+    - job code
+    - job
+    - jobcode
+    - job no
+    - job number
+  worker:
+    - worker
+    - employee
+    - staff name
+    - name
+    - operative
+  hours:
+    - hours
+    - hrs
+    - hours worked
+  notes:
+    - notes
+    - comments
+    - remarks
+
+# Used when a workbook has no site column. Keys are matched against the
+# start of the filename (without extension), case-insensitive.
+filename_sites:
+  north_depot: North Depot
+  east_yard: East Yard
+  west_hub: West Hub
+
+validation:
+  # A single timesheet row is one person on one job on one day.
+  # Values above this are treated as data-entry errors, not overtime.
+  max_hours_per_row: 16
