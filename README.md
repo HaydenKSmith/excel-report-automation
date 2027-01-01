@@ -2,6 +2,18 @@
 
 Lots of operations teams collect weekly timesheets from several sites and paste them together by hand. Each site sends its own workbook, the column names never quite match, and someone still has to fix the dates, check the hours, and rebuild a summary of hours by site, job, and week.
 
+![Before and after: three site timesheets with different layouts, and the consolidated master workbook](docs/images/before-after.png)
+
+## Quick start on Windows
+
+Python 3.10 or later is required ([python.org](https://www.python.org/downloads/)).
+
+Double-click `run.bat` in the repository folder. It creates a virtual environment in `.venv`, installs the requirements, and consolidates the three sample site timesheets.
+
+When it finishes, open `output\master.xlsx`.
+
+The rest of this README describes the project in detail, including manual setup for Windows, Linux and macOS.
+
 This project replaces that weekly copy-paste with one command. It reads every `.xlsx` file in a folder, maps the headers onto a common layout, flags rows that should not go into the totals, and writes a formatted master workbook.
 
 ## The problem
@@ -242,6 +254,12 @@ Start in:  C:\path\to\excel-report-automation
 ```
 
 Keep the input folder stable, drop the new site files in before the job runs, and review the Exceptions sheet before circulating the summary.
+
+## Related projects
+
+- [vba-to-python-sales-report](https://github.com/HaydenKSmith/vba-to-python-sales-report): Replace a legacy Excel VBA monthly sales report macro with a tested Python script.
+- [weekly-email-report](https://github.com/HaydenKSmith/weekly-email-report): Build a weekly operations summary with charts and email it on a schedule.
+- [excel-to-sql-pipeline](https://github.com/HaydenKSmith/excel-to-sql-pipeline): Load messy Excel workbooks into a validated SQLite or PostgreSQL database.
 
 ## License
 
